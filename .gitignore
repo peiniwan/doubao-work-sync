@@ -1,0 +1,5 @@
+sync.log
+sync.env
+skilldir.txt
+.tmp*
+.DS_Store
