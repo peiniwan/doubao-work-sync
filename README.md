@@ -1,6 +1,6 @@
 # doubao-work-sync
 
-把「云端沙箱」和「本地电脑」两套 AI 工作环境里的**技能、记忆、文档**用 Git 打通的一套做法。
+把**本地客户端、云端沙箱、同机另一个同源客户端**（例：豆包工作 本地 / 豆包工作 云端 / WorkBuddy）的技能、记忆、文档用 Git 打通的一套做法。
 
 云端沙箱随时可能被回收，装在里面的一切都会消失。本地是唯一稳的落点，但你没开机的时候云端最方便。这套方案的取舍是：**Git 私有仓库当真源，两端都只做挂载点。**
 
@@ -43,7 +43,7 @@ crontab -e   # 0 3 * * * bash ~/skill-sync/tools/setup-cloud.sh >> ~/skill-sync/
 ## 目录
 
 ```
-SKILL.md                 技能本体：架构、约定、四条硬规则
+SKILL.md                 技能本体：架构、三个挂载点、约定、四条硬规则
 references/pitfalls.md   十个实际踩过的坑（删不掉、改名重复、覆盖手改……）
 tools/setup-cloud.sh     云端首次安装
 tools/sync-cloud.sh      云端收尾提交推送
