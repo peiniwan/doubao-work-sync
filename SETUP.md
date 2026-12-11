@@ -57,6 +57,16 @@ ln -s "<repo>/skills/<name>" "$SKILL_DIR/<name>"
 4. 校验联接 resolve 到仓库目录（见第 6 步）；
 5. 确认无误后再删掉 `.bak-*` 备份。
 
+这套流程已经封装成脚本，优先用它，不要手工删目录：
+
+```bash
+python tools/relink.py            # dry-run：只列出哪些能转、哪些因内容不同被跳过
+python tools/relink.py --apply    # 执行：改名备份 → 建联接 → 校验
+python tools/relink.py --clean    # 客户端确认正常后，删掉备份副本
+```
+
+**它只处理「内容与仓库完全一致」的实体目录**；内容不同的一律跳过并打印差异，交给用户裁决——这是有意的保守设计。
+
 仓库里没有同名的 → 属于「待收编」，交给第 5 步，不要手动搬。
 
 **成功判据**：联接数量 == `<repo>/skills` 下的目录数。用 `dir /AL` 或 `ls -l | grep '^l'` 数一遍，报给用户具体数字。
