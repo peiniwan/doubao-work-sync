@@ -19,6 +19,10 @@ git -C "$REPO" pull --rebase --autostash >>"$LOG" 2>&1
 bash "$HERE/adopt-skill.sh" >>"$LOG" 2>&1
 
 # 2) 每个仓库技能都要有一条软链
+if [ -z "$(find "$REPO/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -1)" ]; then
+  echo "[!] $REPO/skills 里还没有技能，跳过建链" >>"$LOG"
+  exit 0
+fi
 for d in "$REPO"/skills/*/; do
   [ -d "$d" ] || continue
   name="$(basename "$d")"

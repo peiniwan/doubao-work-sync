@@ -21,6 +21,10 @@ if [ $CHECK -eq 0 ]; then
 fi
 
 mkdir -p "$SKILL_DIR"
+if [ -z "$(find "$REPO/skills" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | head -1)" ]; then
+  echo "[!] $REPO/skills 里还没有技能，无需安装"
+  exit 1
+fi
 for d in "$REPO"/skills/*/; do
   [ -d "$d" ] || continue
   name="$(basename "$d")"

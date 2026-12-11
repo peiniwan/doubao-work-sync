@@ -37,6 +37,15 @@ if "%SKILLDIR%"=="" (
 > "%BASE%\skilldir.txt" echo %SKILLDIR%
 if not exist "%SKILLDIR%" mkdir "%SKILLDIR%"
 
+set "N=0"
+for /d %%S in ("%BASE%\skills\*") do set /a N+=1 >nul
+if "%N%"=="0" (
+  echo [!] No skills in "%BASE%\skills".
+  echo     Add a folder containing SKILL.md, commit and push, then re-run.
+  exit /b 1
+)
+echo [i] %N% skill(s) found in repo.
+
 for /d %%S in ("%BASE%\skills\*") do (
   if exist "%SKILLDIR%\%%~nxS" (
     dir /AL "%SKILLDIR%" 2>nul | find /I "%%~nxS" >nul
@@ -50,4 +59,7 @@ for /d %%S in ("%BASE%\skills\*") do (
 echo.
 echo Done. Register the 30-minute task:
 echo   schtasks /create /tn SkillSync /tr "%BASE%\tools\sync-local.bat" /sc minute /mo 30 /f
+echo.
+echo Verify links any time:
+echo   python "%BASE%\tools\check-links.py"
 exit /b 0

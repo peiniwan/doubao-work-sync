@@ -54,6 +54,8 @@ agent 会依次做：clone → 探测技能目录 → 建联接 → 注册定时
 
 ## 🛠️ 手动配置
 
+> 两类脚本读不同的配置：Windows 读 `skilldir.txt`（`setup-local.bat` 自动写），Linux / macOS 读 `sync.env`。两个文件都不进版本库，也不需要互相同步。
+
 ### 本地
 
 ```bash

@@ -37,7 +37,10 @@ for d in "$SKILL_DIR"/*/; do
   [ $DRY -eq 1 ] && continue
   cp -a "$d" "$REPO/skills/$name"
   rm -rf "$d"
-  ln -s "$REPO/skills/$name" "$SKILL_DIR/$name" 2>/dev/null || cp -a "$REPO/skills/$name" "$SKILL_DIR/$name"
+  if ! ln -s "$REPO/skills/$name" "$SKILL_DIR/$name" 2>/dev/null; then
+    echo "[!] 建软链失败: $name（不要用副本代替，否则出现第二份真源）"
+    exit 1
+  fi
 done
 
 [ $n -eq 0 ] && { echo "没有需要收编的技能"; exit 0; }
