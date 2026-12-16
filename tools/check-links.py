@@ -6,7 +6,8 @@ Usage:
     python tools/check-links.py                        # read sync.env
     python tools/check-links.py --repo ~/skill-sync \
         --target "C:\\path\\to\\user_skills" \
-        --target "C:\\path\\to\\.workbuddy\\skills"
+        --target "C:\\path\\to\\.workbuddy\\skills" \
+        --target "C:\\path\\to\\.dsh\\skills"
     python tools/check-links.py --fix                  # repair
 
 Checks per target:
@@ -20,6 +21,7 @@ Exit code 0 = healthy, 1 = problems found (or left unfixed).
 """
 import argparse
 import os
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -31,7 +33,14 @@ def is_link(p: Path) -> bool:
     if os.path.islink(p):
         return True
     isjunction = getattr(os.path, "isjunction", None)
-    return bool(isjunction and isjunction(p))
+    if isjunction and isjunction(p):
+        return True
+    if os.name == "nt":  # Python < 3.12 没有 os.path.isjunction，用 reparse point 属性判断
+        try:
+            return bool(os.lstat(p).st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+        except OSError:
+            return False
+    return False
 
 
 def target_of(p: Path) -> Path:

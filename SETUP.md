@@ -19,6 +19,8 @@
 
 拿到后写进 `<仓库>/skilldir.txt`（一行，绝对路径，不带引号）。后续所有脚本都读这个文件。
 
+同一台机器有多个客户端（如 WorkBuddy 用 `~/.workbuddy/skills`，DeepSeek Harness 用 `~/.dsh/skills`）时，逐个确认每个客户端真正读取技能的目录，并各自建联接；体检时用多个 `--target` 一次传入。
+
 **成功判据**：`skilldir.txt` 里的目录存在，且客户端技能列表能看到里面已有的技能。
 
 ## 2. 取到仓库

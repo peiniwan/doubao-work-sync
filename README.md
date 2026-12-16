@@ -6,7 +6,7 @@
 
 - 在电脑上攒了一堆技能，换到云端沙箱一个都看不见；
 - 云端临时写的，沙箱一回收就没了；
-- 同一个平台还开着第二个客户端（比如 WorkBuddy），又得再复制一遍；
+- 同一个平台还开着第二个客户端（比如 WorkBuddy、DeepSeek Harness），又得再复制一遍；
 - 聊天原文搬不走，可「上次定的规矩」下次还得重新讲一遍。
 
 这套方案用一个私有 Git 仓库当**唯一真源**，其余位置全是挂载点：本地建联接指进仓库，云端按仓库内容安装并定时拉取。断了、丢了、换机器，重建都是一条命令。
@@ -97,6 +97,9 @@ crontab -e                                  # 0 3 * * * bash ~/skill-sync/tools/
 | 云端沙箱 | 复制安装 + 定时 `pull` | 只读副本，改内容请改仓库 |
 
 记忆同理：两个本地客户端读同一个 `memory/profile.md`，不需要合并；云端定时拉取后覆盖自己那份。
+
+> 同机其它客户端（如 WorkBuddy、DeepSeek Harness）按自己的目录读技能：WorkBuddy 是 `~/.workbuddy/skills`，DeepSeek Harness 是 `~/.dsh/skills`。每个客户端各建一份指向仓库的联接，用 `python tools/check-links.py --target <目录A> --target <目录B>` 一起体检。
+> 如果客户端支持用户级的 `AGENTS.md` 全局指令（如 DeepSeek Harness 的 `~/.dsh/AGENTS.md`），可以把 `memory/profile.md` 符号链接过去，每次新会话都会自动带上偏好。
 
 ## ⏰ 定时任务
 
